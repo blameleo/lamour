@@ -142,7 +142,6 @@ h1 {
 h1 em {
   color: var(--accent);
   letter-spacing: -.081em;
-  white-space: nowrap;
 }
 
 .hero-copy > p:not(.eyebrow) {
@@ -268,12 +267,20 @@ h2 {
   transition: background-color .2s, color .2s, border-color .2s;
 }
 
-.soap-card:hover img { transform: scale(1.045); }
-
-.soap-card:hover .soap-open, .soap-card:focus-visible .soap-open {
+.soap-card:is(:active, :focus-visible) .soap-open {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--paper);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .soap-card:hover img { transform: scale(1.045); }
+
+  .soap-card:hover .soap-open {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+  }
 }
 
 .closing-grid {
@@ -449,9 +456,10 @@ h2 {
 }
 
 .soap-dialog {
+  --dialog-inset: 2rem;
   width: min(44rem, 100% - 2rem);
-  max-height: calc(100% - 2rem);
   padding: 0;
+  overflow: hidden;
   border: 0;
   border-radius: 3px;
   background: var(--paper);
@@ -459,7 +467,15 @@ h2 {
   box-shadow: 0 1.5rem 5rem #26201650;
 }
 
-.soap-dialog[open] { display: grid; grid-template-columns: 1fr 1.1fr; }
+.dialog-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  max-height: calc(100vh - var(--dialog-inset));
+  max-height: calc(100dvh - var(--dialog-inset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .soap-dialog::backdrop { background: #2b1d19aa; }
 
 .dialog-close {
@@ -523,16 +539,82 @@ h2 {
   .contact-inner { grid-template-columns: 1fr; }
 }
 
+@media (34rem < width <= 49rem) and (orientation: landscape) and (max-height: 34rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  .hero-copy { padding: 0; }
+  .hero h1 { font-size: clamp(2.55rem, 6.5vw, 3.6rem); }
+  .hero-copy > p:not(.eyebrow), .hero .primary-link { margin-top: 1rem; }
+}
+
 @media (max-width: 34rem) {
-  .header-inner { flex-wrap: wrap; gap: .35rem 1.25rem; padding-block: .95rem .35rem; }
-  .site-header nav { gap: 1.25rem; }
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    min-height: 0;
+    padding-top: .65rem;
+  }
+
+  .header-inner .wordmark { justify-self: start; padding-block: .4rem; }
+
+  .site-header nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .site-header nav a {
+    justify-content: center;
+    padding: .4rem .25rem;
+    border-radius: 3px;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .site-header nav a:active { background: var(--oat); }
+  .hero { gap: 1.5rem; padding-block: 1.65rem 2.55rem; }
+  .hero-copy { padding: 0; }
+  .hero h1 { font-size: clamp(2.55rem, 11.6vw, 4.25rem); }
+  .hero-eyebrow { margin-bottom: .8rem; }
+  .hero-copy > p:not(.eyebrow) { margin-top: 1rem; }
+  .hero .primary-link { width: 100%; margin-top: 1.15rem; }
+  .hero-image { aspect-ratio: 1.13; }
+
   .soap-grid { grid-template-columns: 1fr; }
   .soap-photo { aspect-ratio: 1.12; }
-  .soap-dialog[open] { grid-template-columns: 1fr; }
-  .dialog-photo { aspect-ratio: 1.12; }
+  .soap-open { width: 2.75rem; height: 2.75rem; }
+
+  .soap-dialog {
+    --dialog-inset: 1rem;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: .85rem .85rem 0 0;
+  }
+
+  .dialog-content {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .dialog-photo {
+    max-height: 40vh;
+    max-height: 40dvh;
+    aspect-ratio: 1.12;
+  }
+
+  .dialog-copy { padding-top: 1rem; }
+  .photo-options > button { flex: 1 1 auto; min-height: 3rem; }
+
+  .contact-inner { gap: 1.55rem; }
   .contact-fields { grid-template-columns: 1fr; }
+  .contact-fields :is(input, select, textarea) { min-height: 3rem; }
+  .contact-submit { width: 100%; }
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
+  .site-footer .footer-link { min-height: 2.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

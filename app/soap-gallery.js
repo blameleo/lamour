@@ -108,21 +108,23 @@ export default function SoapGallery() {
             <button className="dialog-close" type="button" aria-label="Close soap details" onClick={closeDetails}>
               <span aria-hidden="true">×</span>
             </button>
-            <Image className="dialog-photo" {...detailPhoto} />
-            <div className="dialog-copy">
-              <p className="eyebrow">Perfume soap</p>
-              <h2 id="bar-title">{selectedSoap.name}</h2>
-              <p id="bar-description">{selectedSoap.description}</p>
-              {selectedSoap.boxPhoto && (
-                <div className="photo-options" role="group" aria-label="Product photos">
-                  <button type="button" aria-pressed={!showBoxPhoto} onClick={() => setShowBoxPhoto(false)}>
-                    Product view
-                  </button>
-                  <button type="button" aria-pressed={showBoxPhoto} onClick={() => setShowBoxPhoto(true)}>
-                    Box photo
-                  </button>
-                </div>
-              )}
+            <div className="dialog-content">
+              <Image className="dialog-photo" {...detailPhoto} />
+              <div className="dialog-copy">
+                <p className="eyebrow">Perfume soap</p>
+                <h2 id="bar-title">{selectedSoap.name}</h2>
+                <p id="bar-description">{selectedSoap.description}</p>
+                {selectedSoap.boxPhoto && (
+                  <div className="photo-options" role="group" aria-label="Product photos">
+                    <button type="button" aria-pressed={!showBoxPhoto} onClick={() => setShowBoxPhoto(false)}>
+                      Product view
+                    </button>
+                    <button type="button" aria-pressed={showBoxPhoto} onClick={() => setShowBoxPhoto(true)}>
+                      Box photo
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </>
         )}
