@@ -14,8 +14,7 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <div className="preview-note" id="top">Private preview</div>
-      <header className="site-header">
+      <header className="site-header" id="top">
         <div className="shell header-inner">
           <Wordmark />
           <nav aria-label="Main navigation">

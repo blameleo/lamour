@@ -49,15 +49,6 @@ section[id] { scroll-margin-top: 1.5rem; }
 
 .skip-link:focus { transform: translateY(0); }
 
-.preview-note {
-  padding: .35rem 1rem;
-  background: var(--ink);
-  color: var(--paper);
-  text-align: center;
-  font-size: .875rem;
-  letter-spacing: .025em;
-}
-
 .site-header { border-bottom: 1px solid var(--rule); }
 
 .header-inner {
